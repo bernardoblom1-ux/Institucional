@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folha e Previdenciário | HLB Brasil Tax &amp; BPO</title>
+<title>Folha e Previdenciário | HLB Brasil Tax &amp; BPS</title>
 <meta name="description" content="Compliance de folha e obrigações previdenciárias com a HLB Brasil: eSocial, EFD-Reinf, DCTFWeb e FGTS Digital conferidos todo mês.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -491,6 +491,31 @@
   .h1 span { display: block; }
   @media (max-width: 1023px) { .h1 { font-size: 44px; line-height: 50px; } }
   @media (max-width: 639px) { .h1 { font-size: 32px; line-height: 38px; } }
+
+  /* ícones: caixa cinza-azulada, triângulo amarelo no canto inferior direito, traço escuro */
+  .ico, .qs__ico { position: relative; border: 0 !important; background: #EEF3F5 !important; color: #1F2529 !important; overflow: hidden; }
+  .ico::before, .qs__ico::before { content: ''; position: absolute; right: 0; bottom: 0; width: 62%; height: 78%; background: #FBBA00; clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1); }
+  .ico > *, .qs__ico > * { position: relative; }
+  .ico svg.i, .qs__ico svg.i { stroke-width: 1.75; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before { width: 100%; height: 100%; }
+  .dark .ico, .qs__num--hl .qs__ico, .front--cta .ico, .race .ico { background: rgba(220, 232, 237, .1) !important; color: #FFFFFF !important; }
+  .ico, .qs__ico { width: calc(64 * var(--u, 1px)) !important; height: calc(64 * var(--u, 1px)) !important; }
+  .ico svg.i, .qs__ico svg.i { width: 58% !important; height: 58% !important; }
+  @media (max-width: 1023px) { .ico, .qs__ico { width: 56px !important; height: 56px !important; } }
+  /* ícones conforme a referência: só o ícone e o triângulo amarelo, sem caixa atrás */
+  .ico, .qs__ico, .dark .ico, .qs__num--hl .qs__ico, .front--cta .ico, .race .ico { background: transparent !important; overflow: visible; }
+  .ico::before, .qs__ico::before { right: 0; bottom: 0; width: 56%; height: 56%; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before { width: 70%; height: 70%; }
+/* ===== Holder do ícone (teste): o triângulo amarelo ocupa o quadro inteiro do ícone e, no hover,
+     a diagonal varre até o canto superior esquerdo, virando um quadrado amarelo atrás do ícone ===== */
+  .ico::before, .qs__ico::before, .se__ico::before { inset: 0 !important; width: 100% !important; height: 100% !important;
+    clip-path: polygon(100% 44%, 100% 100%, 44% 100%, 72% 72%);
+    transition: clip-path .45s cubic-bezier(.22, 1, .36, 1) !important; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before, .se__item:hover .se__ico::before, .ico:hover::before, .qs__ico:hover::before, .se__ico:hover::before { clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0); }
+  @media (prefers-reduced-motion: reduce) { .ico::before, .qs__ico::before, .se__ico::before { transition: none !important; } }
+/* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
+  .ico, .qs__ico, .se__ico { transition: color .3s ease; }
+  .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
 </style>
 </head>
 <body>
@@ -509,7 +534,7 @@
 </header>
 
 <main>
-  <!-- Hero: vídeo em tela cheia e faixa com as obrigações -->
+  <!-- Hero: vídeo em tela cheia -->
   <section class="hero wrap" aria-labelledby="page-h">
     <video autoplay muted loop playsinline preload="auto" src="assets/video/group-of-four-hikers-trekking-along-a-scenic-mount-2026-10-27-21-52-02-utc.mp4" aria-hidden="true"></video>
     <div class="hero__shade"></div>
@@ -526,13 +551,7 @@
       </div>
       </div>
       </div>
-      <button class="pause" type="button" aria-pressed="false" aria-label="Pausar vídeo e faixa"><i data-lucide="pause" class="i" aria-hidden="true"></i><i data-lucide="play" class="i i--play" aria-hidden="true"></i></button>
-    </div>
-    <div class="ticker" aria-label="O que conferimos">
-      <div class="ticker__track">
-        <span>eSocial</span><span>EFD-Reinf</span><span>DCTFWeb</span><span>FGTS Digital</span><span>Rubricas</span><span>INSS</span><span>IRRF</span><span>FGTS</span><span>Encargos</span><span>Cotas</span><span>Convenções coletivas</span><span>Benefícios</span><span>RAT / FAP</span>
-        <span aria-hidden="true">eSocial</span><span aria-hidden="true">EFD-Reinf</span><span aria-hidden="true">DCTFWeb</span><span aria-hidden="true">FGTS Digital</span><span aria-hidden="true">Rubricas</span><span aria-hidden="true">INSS</span><span aria-hidden="true">IRRF</span><span aria-hidden="true">FGTS</span><span aria-hidden="true">Encargos</span><span aria-hidden="true">Cotas</span><span aria-hidden="true">Convenções coletivas</span><span aria-hidden="true">Benefícios</span><span aria-hidden="true">RAT / FAP</span>
-      </div>
+      <button class="pause" type="button" aria-pressed="false" aria-label="Pausar vídeo"><i data-lucide="pause" class="i" aria-hidden="true"></i><i data-lucide="play" class="i i--play" aria-hidden="true"></i></button>
     </div>
   </section>
 
@@ -627,7 +646,7 @@
           <ul class="chips"><li>Verbas indenizatórias</li><li>RAT / FAP</li><li>Retenções</li></ul>
         </li>
         <li class="cell front front--cta c-6 t-6" data-reveal style="--d:100ms">
-          <span class="ico" style="background:transparent;color:#FBBA00;border-color:rgba(220,232,237,.25)"><i data-lucide="message-circle" class="i" aria-hidden="true"></i></span>
+          <span class="ico" ><i data-lucide="message-circle" class="i" aria-hidden="true"></i></span>
           <div><h3 class="front__title">Quer saber como está a sua folha?</h3><p class="front__txt">Uma conversa com um especialista ajuda a entender onde estão os riscos e as oportunidades da sua folha.</p></div>
           <a class="btn btn--primary" href="#contato" style="align-self:flex-start">Conversar com um especialista<i data-lucide="arrow-right" aria-hidden="true"></i></a>
         </li>
@@ -687,7 +706,7 @@
       <div class="ft__pillars">
         <div><p class="ft__p">01 Cumprir</p><ul><li><a href="compliance-tributario.html">Compliance Tributário</a></li><li><a href="folha-previdenciario.html">Folha e Previdenciário</a></li><li><a href="precos-transferencia.html">Preços de Transferência</a></li></ul></div>
         <div><p class="ft__p">02 Prever</p><ul><li><a href="reforma-tributaria.html">Reforma Tributária</a></li><li><a href="index.html#solucoes">US Tax</a></li></ul></div>
-        <div><p class="ft__p">03 Operar</p><ul><li><a href="bps-bpo.html">BPS / BPO</a></li><li><a href="index.html#solucoes">Alocação de Profissionais</a></li></ul></div>
+        <div><p class="ft__p">03 Operar</p><ul><li><a href="bps.html">BPS</a></li><li><a href="index.html#solucoes">Alocação de Profissionais</a></li></ul></div>
         <div><p class="ft__p">04 Gerar caixa</p><ul><li><a href="recuperacao-creditos.html">Recuperação de Créditos</a></li><li><a href="index.html#solucoes">Negociação de Passivos</a></li></ul></div>
       </div>
     </nav>
@@ -697,7 +716,7 @@
     </nav>
     <div class="ft__col">
       <p class="ft__h">Escritórios</p>
-      <ul class="ft__offices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>São Paulo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Rio de Janeiro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Florianópolis</li></ul>
+      <ul class="ft__offices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Brasil: AM, PE, TO, RJ, SP, PR, SC e RS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Estados Unidos: Tampa, Flórida</li></ul>
       <a class="ft__social" href="#" data-pendente aria-label="HLB Brasil no LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
     </div>
   </div>
@@ -728,7 +747,7 @@
     const solid = () => top.classList.toggle('is-solid', scrollY > 40);
     solid(); addEventListener('scroll', solid, { passive: true });
     const hero = document.querySelector('.hero'), video = hero.querySelector('video'), pause = hero.querySelector('.pause');
-    const setPaused = (p) => { hero.classList.toggle('is-paused', p); pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Retomar vídeo e faixa' : 'Pausar vídeo e faixa'); if (p) video.pause(); else video.play().catch(() => {}); };
+    const setPaused = (p) => { hero.classList.toggle('is-paused', p); pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Retomar vídeo' : 'Pausar vídeo'); if (p) video.pause(); else video.play().catch(() => {}); };
     pause.addEventListener('click', () => setPaused(pause.getAttribute('aria-pressed') !== 'true'));
     if (reduce) setPaused(true);
     // o vídeo pausa quando o hero sai da tela

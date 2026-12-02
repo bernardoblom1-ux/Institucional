@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BPS / BPO | HLB Brasil Tax &amp; BPO</title>
-<meta name="description" content="Outsourcing BPO e BPS com a HLB Brasil: financeiro, contábil, fiscal e folha integrados, com processos automatizados de ponta a ponta.">
+<title>Outsourcing BPS | HLB Brasil Tax &amp; BPS</title>
+<meta name="description" content="Outsourcing BPS com a HLB Brasil: financeiro, contábil, fiscal e folha integrados, com processos automatizados de ponta a ponta.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
@@ -499,6 +499,31 @@
   @media (max-width: 639px) { .flow--n { grid-template-columns: 1fr; } }
   .tl__mk[data-y="2033"] span { left: auto; right: 8px; text-align: right; }
   @media (max-width: 639px) { .tl__mk span { max-width: 110px; } .tl__yr:nth-of-type(even) { display: none; } }
+
+  /* ícones: caixa cinza-azulada, triângulo amarelo no canto inferior direito, traço escuro */
+  .ico, .qs__ico { position: relative; border: 0 !important; background: #EEF3F5 !important; color: #1F2529 !important; overflow: hidden; }
+  .ico::before, .qs__ico::before { content: ''; position: absolute; right: 0; bottom: 0; width: 62%; height: 78%; background: #FBBA00; clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1); }
+  .ico > *, .qs__ico > * { position: relative; }
+  .ico svg.i, .qs__ico svg.i { stroke-width: 1.75; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before { width: 100%; height: 100%; }
+  .dark .ico, .qs__num--hl .qs__ico, .front--cta .ico, .race .ico { background: rgba(220, 232, 237, .1) !important; color: #FFFFFF !important; }
+  .ico, .qs__ico { width: calc(64 * var(--u, 1px)) !important; height: calc(64 * var(--u, 1px)) !important; }
+  .ico svg.i, .qs__ico svg.i { width: 58% !important; height: 58% !important; }
+  @media (max-width: 1023px) { .ico, .qs__ico { width: 56px !important; height: 56px !important; } }
+  /* ícones conforme a referência: só o ícone e o triângulo amarelo, sem caixa atrás */
+  .ico, .qs__ico, .dark .ico, .qs__num--hl .qs__ico, .front--cta .ico, .race .ico { background: transparent !important; overflow: visible; }
+  .ico::before, .qs__ico::before { right: 0; bottom: 0; width: 56%; height: 56%; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before { width: 70%; height: 70%; }
+/* ===== Holder do ícone (teste): o triângulo amarelo ocupa o quadro inteiro do ícone e, no hover,
+     a diagonal varre até o canto superior esquerdo, virando um quadrado amarelo atrás do ícone ===== */
+  .ico::before, .qs__ico::before, .se__ico::before { inset: 0 !important; width: 100% !important; height: 100% !important;
+    clip-path: polygon(100% 44%, 100% 100%, 44% 100%, 72% 72%);
+    transition: clip-path .45s cubic-bezier(.22, 1, .36, 1) !important; }
+  .cell:hover .ico::before, .front:hover .ico::before, .qs__num:hover .qs__ico::before, .qs__govlist li:hover .qs__ico::before, .se__item:hover .se__ico::before, .ico:hover::before, .qs__ico:hover::before, .se__ico:hover::before { clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 0); }
+  @media (prefers-reduced-motion: reduce) { .ico::before, .qs__ico::before, .se__ico::before { transition: none !important; } }
+/* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
+  .ico, .qs__ico, .se__ico { transition: color .3s ease; }
+  .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
 </style>
 </head>
 <body>
@@ -517,14 +542,14 @@
 </header>
 
 <main>
-  <!-- Hero: vídeo em tela cheia e faixa com as obrigações -->
+  <!-- Hero: vídeo em tela cheia -->
   <section class="hero wrap" aria-labelledby="page-h">
     <video autoplay muted loop playsinline preload="auto" src="assets/video/industrial-factory-complex-during-a-picturesque-su-2026-10-02-23-45-17-utc.mp4" aria-hidden="true"></video>
     <div class="hero__shade"></div>
     <div class="in">
-      <ol class="crumbs ln" style="--d:.05s" aria-label="Você está em"><li><a href="index.html">Início</a></li><li><a href="index.html#solucoes">Soluções</a></li><li><a href="index.html#solucoes">03 Operar</a></li><li aria-current="page">BPS / BPO</li></ol>
+      <ol class="crumbs ln" style="--d:.05s" aria-label="Você está em"><li><a href="index.html">Início</a></li><li><a href="index.html#solucoes">Soluções</a></li><li><a href="index.html#solucoes">03 Operar</a></li><li aria-current="page">BPS</li></ol>
       <p class="kicker ln" style="--d:.12s"><i data-lucide="layers" class="i" aria-hidden="true"></i>Pilar 03 · Operar</p>
-      <h1 class="h1 ln" id="page-h" style="--d:.2s">BPS e BPO, <span>o backoffice que vira leitura do negócio.</span></h1>
+      <h1 class="h1 ln" id="page-h" style="--d:.2s">BPS, <span>o backoffice que vira leitura do negócio.</span></h1>
       <p class="lead ln" style="--d:.32s">Financeiro, contábil, fiscal e folha integrados, com processos automatizados de ponta a ponta para entregar escala, previsibilidade e segurança.</p>
       <div class="hero__grid">
       <div class="hero__main">
@@ -534,13 +559,7 @@
       </div>
       </div>
       </div>
-      <button class="pause" type="button" aria-pressed="false" aria-label="Pausar vídeo e faixa"><i data-lucide="pause" class="i" aria-hidden="true"></i><i data-lucide="play" class="i i--play" aria-hidden="true"></i></button>
-    </div>
-    <div class="ticker" aria-label="O que cobrimos">
-      <div class="ticker__track">
-        <span>BPO Financeiro</span><span>BPO Contábil</span><span>BPO Fiscal</span><span>BPO Folha</span><span>Automação</span><span>Integração com ERP</span><span>TOTVS</span><span>Estados e prefeituras</span><span>Contas a pagar</span><span>Monitoramento</span>
-        <span aria-hidden="true">BPO Financeiro</span><span aria-hidden="true">BPO Contábil</span><span aria-hidden="true">BPO Fiscal</span><span aria-hidden="true">BPO Folha</span><span aria-hidden="true">Automação</span><span aria-hidden="true">Integração com ERP</span><span aria-hidden="true">TOTVS</span><span aria-hidden="true">Estados e prefeituras</span><span aria-hidden="true">Contas a pagar</span><span aria-hidden="true">Monitoramento</span>
-      </div>
+      <button class="pause" type="button" aria-pressed="false" aria-label="Pausar vídeo"><i data-lucide="pause" class="i" aria-hidden="true"></i><i data-lucide="play" class="i i--play" aria-hidden="true"></i></button>
     </div>
   </section>
 
@@ -599,16 +618,16 @@
       <p class="sec__label" data-reveal><b>02</b> O que entregamos</p>
       <header class="head" data-reveal>
         <h2 class="title" id="ent-h"><span>Quatro frentes integradas,</span> <span>uma leitura do negócio.</span></h2>
-        <p class="lead">O BPO executa as rotinas; o BPS automatiza os fluxos e conecta tudo ao ERP.</p>
+        <p class="lead">Rotinas executadas por especialistas, fluxos automatizados e tudo conectado ao ERP.</p>
       </header>
       <ol class="bento" style="list-style:none;padding:0">
-        <li class="cell front c-4 t-6" data-reveal style="--d:0ms"><div class="front__top"><span class="ico"><i data-lucide="wallet" class="i" aria-hidden="true"></i></span><span class="front__num">01</span></div><h3 class="front__title">BPO Financeiro</h3><p class="front__txt">Contas a pagar e receber, conciliações e fluxo de caixa.</p><ul class="chips"><li>Contas a pagar</li><li>Conciliações</li><li>Fluxo de caixa</li></ul></li>
-        <li class="cell front c-4 t-6" data-reveal style="--d:100ms"><div class="front__top"><span class="ico"><i data-lucide="book-open" class="i" aria-hidden="true"></i></span><span class="front__num">02</span></div><h3 class="front__title">BPO Contábil</h3><p class="front__txt">Escrituração, fechamento e demonstrações financeiras.</p><ul class="chips"><li>Fechamento</li><li>Demonstrações</li></ul></li>
-        <li class="cell front c-4 t-6" data-reveal style="--d:200ms"><div class="front__top"><span class="ico"><i data-lucide="file-check-2" class="i" aria-hidden="true"></i></span><span class="front__num">03</span></div><h3 class="front__title">BPO Fiscal</h3><p class="front__txt">Apuração de tributos e entrega de obrigações acessórias.</p><ul class="chips"><li>Apuração</li><li>Obrigações acessórias</li></ul></li>
-        <li class="cell front c-4 t-6" data-reveal style="--d:0ms"><div class="front__top"><span class="ico"><i data-lucide="users" class="i" aria-hidden="true"></i></span><span class="front__num">04</span></div><h3 class="front__title">BPO Folha</h3><p class="front__txt">Folha completa, benefícios, ponto, férias e encargos.</p><ul class="chips"><li>Folha</li><li>Benefícios</li><li>eSocial</li></ul></li>
+        <li class="cell front c-4 t-6" data-reveal style="--d:0ms"><div class="front__top"><span class="ico"><i data-lucide="wallet" class="i" aria-hidden="true"></i></span><span class="front__num">01</span></div><h3 class="front__title">BPS Financeiro</h3><p class="front__txt">Contas a pagar e receber, conciliações e fluxo de caixa.</p><ul class="chips"><li>Contas a pagar</li><li>Conciliações</li><li>Fluxo de caixa</li></ul></li>
+        <li class="cell front c-4 t-6" data-reveal style="--d:100ms"><div class="front__top"><span class="ico"><i data-lucide="book-open" class="i" aria-hidden="true"></i></span><span class="front__num">02</span></div><h3 class="front__title">BPS Contábil</h3><p class="front__txt">Escrituração, fechamento e demonstrações financeiras.</p><ul class="chips"><li>Fechamento</li><li>Demonstrações</li></ul></li>
+        <li class="cell front c-4 t-6" data-reveal style="--d:200ms"><div class="front__top"><span class="ico"><i data-lucide="file-check-2" class="i" aria-hidden="true"></i></span><span class="front__num">03</span></div><h3 class="front__title">BPS Fiscal</h3><p class="front__txt">Apuração de tributos e entrega de obrigações acessórias.</p><ul class="chips"><li>Apuração</li><li>Obrigações acessórias</li></ul></li>
+        <li class="cell front c-4 t-6" data-reveal style="--d:0ms"><div class="front__top"><span class="ico"><i data-lucide="users" class="i" aria-hidden="true"></i></span><span class="front__num">04</span></div><h3 class="front__title">BPS Folha</h3><p class="front__txt">Folha completa, benefícios, ponto, férias e encargos.</p><ul class="chips"><li>Folha</li><li>Benefícios</li><li>eSocial</li></ul></li>
         <li class="cell front c-4 t-6" data-reveal style="--d:100ms"><div class="front__top"><span class="ico"><i data-lucide="workflow" class="i" aria-hidden="true"></i></span><span class="front__num">05</span></div><h3 class="front__title">BPS</h3><p class="front__txt">Gestão, padronização e automação de processos, com relatórios gerenciais.</p><ul class="chips"><li>Automação</li><li>Controles</li><li>M&A</li></ul></li>
         <li class="cell front front--cta c-4 t-6" data-reveal style="--d:200ms">
-          <span class="ico" style="background:transparent;color:#FBBA00;border-color:rgba(220,232,237,.25)"><i data-lucide="message-circle" class="i" aria-hidden="true"></i></span>
+          <span class="ico" ><i data-lucide="message-circle" class="i" aria-hidden="true"></i></span>
           <div><h3 class="front__title">Quer tirar o backoffice do caminho?</h3><p class="front__txt">Uma conversa com um especialista ajuda a entender o que faz sentido terceirizar e automatizar.</p></div>
           <a class="btn btn--primary" href="#contato" style="align-self:flex-start">Conversar com um especialista<i data-lucide="arrow-right" aria-hidden="true"></i></a>
         </li>
@@ -646,7 +665,7 @@
     <div class="in">
       <p class="kicker"><i data-lucide="messages-square" class="i" aria-hidden="true"></i>Próximo passo</p>
       <h2 class="cta-vid__title" id="cta-h">Backoffice em ordem, <span>gestão com clareza.</span></h2>
-      <p class="cta-vid__lead">Conte como funciona o backoffice da sua empresa hoje. Um especialista em BPS e BPO conversa com você e mostra por onde começar.</p>
+      <p class="cta-vid__lead">Conte como funciona o backoffice da sua empresa hoje. Um especialista em BPS conversa com você e mostra por onde começar.</p>
       <div class="actions">
         <a class="btn btn--primary" href="index.html#contato">Falar com especialista<i data-lucide="arrow-right" aria-hidden="true"></i></a>
         <a class="btn btn--ghost" href="index.html#solucoes">Ver outras soluções</a>
@@ -669,7 +688,7 @@
       <div class="ft__pillars">
         <div><p class="ft__p">01 Cumprir</p><ul><li><a href="compliance-tributario.html">Compliance Tributário</a></li><li><a href="folha-previdenciario.html">Folha e Previdenciário</a></li><li><a href="precos-transferencia.html">Preços de Transferência</a></li></ul></div>
         <div><p class="ft__p">02 Prever</p><ul><li><a href="reforma-tributaria.html">Reforma Tributária</a></li><li><a href="index.html#solucoes">US Tax</a></li></ul></div>
-        <div><p class="ft__p">03 Operar</p><ul><li><a href="bps-bpo.html">BPS / BPO</a></li><li><a href="index.html#solucoes">Alocação de Profissionais</a></li></ul></div>
+        <div><p class="ft__p">03 Operar</p><ul><li><a href="bps.html">BPS</a></li><li><a href="index.html#solucoes">Alocação de Profissionais</a></li></ul></div>
         <div><p class="ft__p">04 Gerar caixa</p><ul><li><a href="recuperacao-creditos.html">Recuperação de Créditos</a></li><li><a href="index.html#solucoes">Negociação de Passivos</a></li></ul></div>
       </div>
     </nav>
@@ -679,7 +698,7 @@
     </nav>
     <div class="ft__col">
       <p class="ft__h">Escritórios</p>
-      <ul class="ft__offices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>São Paulo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Rio de Janeiro</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Florianópolis</li></ul>
+      <ul class="ft__offices"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Brasil: AM, PE, TO, RJ, SP, PR, SC e RS</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Estados Unidos: Tampa, Flórida</li></ul>
       <a class="ft__social" href="#" data-pendente aria-label="HLB Brasil no LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
     </div>
   </div>
@@ -710,7 +729,7 @@
     const solid = () => top.classList.toggle('is-solid', scrollY > 40);
     solid(); addEventListener('scroll', solid, { passive: true });
     const hero = document.querySelector('.hero'), video = hero.querySelector('video'), pause = hero.querySelector('.pause');
-    const setPaused = (p) => { hero.classList.toggle('is-paused', p); pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Retomar vídeo e faixa' : 'Pausar vídeo e faixa'); if (p) video.pause(); else video.play().catch(() => {}); };
+    const setPaused = (p) => { hero.classList.toggle('is-paused', p); pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Retomar vídeo' : 'Pausar vídeo'); if (p) video.pause(); else video.play().catch(() => {}); };
     pause.addEventListener('click', () => setPaused(pause.getAttribute('aria-pressed') !== 'true'));
     if (reduce) setPaused(true);
     // o vídeo pausa quando o hero sai da tela
