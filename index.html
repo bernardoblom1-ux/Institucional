@@ -1626,6 +1626,7 @@
   @media (prefers-reduced-motion: reduce) { .pilar__list a, .pilar__list svg { transition: none !important; } }
 .pilar__list a:hover svg path, .pilar__list a:focus-visible svg path { transform: translate(1.5px, -1.5px); }
   .pilar__list svg path { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  @media (max-width: 639px) { #solucoes .cards, #solucoes .pilar { height: auto; } #solucoes .pilar__list { padding-top: calc(20 * var(--u)); } }
   @media (min-width: 640px) {
     #solucoes .cards { height: auto; align-items: stretch; }
     #solucoes .pilar { height: auto; display: flex; flex-direction: column; }
@@ -1642,7 +1643,7 @@
   .qs2__photo:hover img, html.mv-on .qs2__photo.mk.mk-in:hover img { transform: scale(1.1); }
   @media (prefers-reduced-motion: reduce) { .qs2__photo:hover img { transform: none; } }
   /* Soluções: respiro embaixo dos botões */
-  #solucoes .pilar { padding-bottom: max(calc(36 * var(--u)), 28px); }
+  #solucoes .pilar { padding-bottom: calc(32 * var(--u)); } /* igual ao topo */
   /* Liderança no celular: o selo ocupa a linha inteira, com o selo à esquerda e o texto à direita */
   @media (max-width: 639px) {
     .ldr__card.ldr__seal { grid-column: 1 / -1; display: grid !important; grid-template-columns: 112px 1fr; align-items: center; gap: 0 18px !important; padding: 22px 20px !important; text-align: left; aspect-ratio: auto; }
@@ -1667,17 +1668,22 @@
     .int__lane .int__cap--top { display: block; grid-row: 1; margin: 0; text-align: center; color: #FBBA00; }
     .int__lane .int__gate-t { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; margin: 0; }
   }
+/* ===== Vídeos de fundo: nunca mostrar a interface nativa (botão de play do iOS/Android); a capa (poster) aparece até o vídeo tocar ===== */
+  video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-overlay-play-button,
+  video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-play-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; }
+  video { pointer-events: none; background: #00303F; }
+  .hero__media { background: #00303F url(assets/video/trilha.jpg) center / cover no-repeat; }
 </style>
 </head>
 <body>
 
 <section class="hero" id="top">
   <div class="hero__media" aria-hidden="true">
-    <video muted playsinline loop preload="auto" src="assets/video/group-of-four-hikers-trekking-along-a-scenic-mount-2026-10-27-21-52-02-utc.mp4"></video>
-    <video muted playsinline loop preload="none" src="assets/video/industrial-factory-complex-during-a-picturesque-su-2026-10-02-23-45-17-utc.mp4"></video>
-    <video muted playsinline loop preload="none" src="assets/video/drone-view-of-sustainable-power-plant-with-solar-p-2026-10-03-04-14-01-utc.mp4"></video>
-    <video muted playsinline loop preload="none" src="assets/video/dark-aerial-view-of-city-street-at-night-2026-10-03-02-49-14-utc.mp4"></video>
-    <video muted playsinline loop preload="none" src="assets/video/farmer-using-tablet-in-golden-hour-field-2026-10-02-14-23-53-utc.mov"></video>
+    <video muted playsinline loop preload="auto" poster="assets/video/trilha.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/trilha-720.mp4" type="video/mp4"><source src="assets/video/trilha-1080.mp4" type="video/mp4"></video>
+    <video muted playsinline loop preload="none" poster="assets/video/fabrica.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/fabrica-720.mp4" type="video/mp4"><source src="assets/video/fabrica-1080.mp4" type="video/mp4"></video>
+    <video muted playsinline loop preload="none" poster="assets/video/solar.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/solar-720.mp4" type="video/mp4"><source src="assets/video/solar-1080.mp4" type="video/mp4"></video>
+    <video muted playsinline loop preload="none" poster="assets/video/cidade.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/cidade-720.mp4" type="video/mp4"><source src="assets/video/cidade-1080.mp4" type="video/mp4"></video>
+    <video muted playsinline loop preload="none" poster="assets/video/campo.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/campo-720.mp4" type="video/mp4"><source src="assets/video/campo-1080.mp4" type="video/mp4"></video>
     <div class="hero__shade"></div>
   </div>
   <div class="stage">
@@ -2043,7 +2049,7 @@
       </li>
     </ul>
     <div class="ldr__band">
-        <video class="ldr__cta-video ldr__band-video" autoplay muted loop playsinline preload="metadata" src="assets/video/group-of-four-hikers-trekking-along-a-scenic-mount-2026-10-27-21-52-02-utc.mp4" aria-hidden="true"></video>
+        <video class="ldr__cta-video ldr__band-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/video/trilha.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/trilha-720.mp4" type="video/mp4"><source src="assets/video/trilha-1080.mp4" type="video/mp4"></video>
         <div class="ldr__band-txt"><p class="ldr__band-k">Fale com a liderança</p><p class="ldr__band-t">Quer conversar com um dos nossos especialistas?</p><p class="ldr__band-l">Conte o momento da sua empresa e um sócio da área certa conversa com você.</p></div>
         <a class="btn btn--primary" href="#contato">Falar com especialista<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
@@ -2445,6 +2451,17 @@
   };
   const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   heads.forEach((h) => ioH.observe(h));
+})();
+</script>
+<script>
+/* Vídeos de fundo: se o navegador bloquear a reprodução automática (ex.: iPhone em economia de bateria),
+   tenta de novo no primeiro toque, rolagem ou clique; até lá fica a imagem de capa, sem botão de play. */
+(() => {
+  const want = () => [...document.querySelectorAll('video')].filter((v) => v.paused && (v.hasAttribute('autoplay') || v.classList.contains('is-on')) && !document.querySelector('.hero.is-paused')?.contains(v)
+    && (() => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })());
+  const go = () => want().forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach((ev) => addEventListener(ev, go, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
 })();
 </script>
 </body>

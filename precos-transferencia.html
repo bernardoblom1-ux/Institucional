@@ -546,6 +546,10 @@
   .gen__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
   @media (max-width: 1023px) { .cell.gen { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px !important; } .gen__list { gap: 24px 28px; } .gen__list li { column-gap: 16px; padding-top: 20px; } }
   @media (max-width: 639px) { .gen__list { grid-template-columns: 1fr; gap: 20px; } }
+/* ===== Vídeos de fundo: nunca mostrar a interface nativa (botão de play do iOS/Android); a capa (poster) aparece até o vídeo tocar ===== */
+  video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-overlay-play-button,
+  video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-play-button { display: none !important; -webkit-appearance: none !important; opacity: 0 !important; }
+  video { pointer-events: none; background: #00303F; }
 </style>
 </head>
 <body>
@@ -566,7 +570,7 @@
 <main>
   <!-- Hero: vídeo em tela cheia -->
   <section class="hero wrap" aria-labelledby="page-h">
-    <video autoplay muted loop playsinline preload="auto" src="assets/video/industrial-factory-complex-during-a-picturesque-su-2026-10-02-23-45-17-utc.mp4" aria-hidden="true"></video>
+    <video autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/video/fabrica.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/fabrica-720.mp4" type="video/mp4"><source src="assets/video/fabrica-1080.mp4" type="video/mp4"></video>
     <div class="hero__shade"></div>
     <div class="in">
       <ol class="crumbs ln" style="--d:.05s" aria-label="Você está em"><li><a href="index.html">Início</a></li><li><a href="index.html#solucoes">Soluções</a></li><li><a href="index.html#solucoes">01 Cumprir</a></li><li aria-current="page">Preços de Transferência</li></ol>
@@ -694,10 +698,10 @@
   <!-- Chamada final: no estilo do hero da home (vídeos em fusão, véu azul, texto à esquerda) -->
   <section class="wrap cta-vid" id="contato" aria-labelledby="cta-h">
     <div class="cta-vid__media" aria-hidden="true">
-      <video muted playsinline loop preload="metadata" src="assets/video/group-of-four-hikers-trekking-along-a-scenic-mount-2026-10-27-21-52-02-utc.mp4"></video>
-      <video muted playsinline loop preload="none" src="assets/video/industrial-factory-complex-during-a-picturesque-su-2026-10-02-23-45-17-utc.mp4"></video>
-      <video muted playsinline loop preload="none" src="assets/video/drone-view-of-sustainable-power-plant-with-solar-p-2026-10-03-04-14-01-utc.mp4"></video>
-      <video muted playsinline loop preload="none" src="assets/video/farmer-using-tablet-in-golden-hour-field-2026-10-02-14-23-53-utc.mov"></video>
+      <video muted playsinline loop preload="metadata" poster="assets/video/trilha.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/trilha-720.mp4" type="video/mp4"><source src="assets/video/trilha-1080.mp4" type="video/mp4"></video>
+      <video muted playsinline loop preload="none" poster="assets/video/fabrica.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/fabrica-720.mp4" type="video/mp4"><source src="assets/video/fabrica-1080.mp4" type="video/mp4"></video>
+      <video muted playsinline loop preload="none" poster="assets/video/solar.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/solar-720.mp4" type="video/mp4"><source src="assets/video/solar-1080.mp4" type="video/mp4"></video>
+      <video muted playsinline loop preload="none" poster="assets/video/campo.jpg" disablepictureinpicture disableremoteplayback x-webkit-airplay="deny"><source media="(max-width: 1023px)" src="assets/video/campo-720.mp4" type="video/mp4"><source src="assets/video/campo-1080.mp4" type="video/mp4"></video>
       <div class="cta-vid__shade"></div>
     </div>
     <div class="in">
@@ -871,6 +875,17 @@
   };
   const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   heads.forEach((h) => ioH.observe(h));
+})();
+</script>
+<script>
+/* Vídeos de fundo: se o navegador bloquear a reprodução automática (ex.: iPhone em economia de bateria),
+   tenta de novo no primeiro toque, rolagem ou clique; até lá fica a imagem de capa, sem botão de play. */
+(() => {
+  const want = () => [...document.querySelectorAll('video')].filter((v) => v.paused && (v.hasAttribute('autoplay') || v.classList.contains('is-on')) && !document.querySelector('.hero.is-paused')?.contains(v)
+    && (() => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; })());
+  const go = () => want().forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+  ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach((ev) => addEventListener(ev, go, { passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
 })();
 </script>
 </body>
