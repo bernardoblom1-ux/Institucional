@@ -1483,7 +1483,7 @@
   .se__item { display: flex; flex-direction: column; padding: calc(22 * var(--u)) 0 calc(24 * var(--u)); border-top: 1px solid #C4CACD; }
   .se__grid > .se__item:nth-last-child(-n+4) { border-bottom: 1px solid #C4CACD; }
   /* ícone: traço escuro sobre um triângulo amarelo no canto inferior direito, sem caixa */
-  .se__ico { position: relative; display: flex; align-items: center; justify-content: flex-start; width: max(calc(44 * var(--u)), 36px); height: max(calc(44 * var(--u)), 36px); color: #1F2529; }
+  .se__ico { position: relative; display: flex; align-items: center; justify-content: center; width: max(calc(44 * var(--u)), 36px); height: max(calc(44 * var(--u)), 36px); color: #1F2529; }
   .se__ico::before { content: ""; position: absolute; right: 0; bottom: 0; width: 56%; height: 56%; background: #FBBA00; clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1); }
   .se__ico svg { position: relative; width: 64%; height: 64%; stroke-width: 1.75; }
   .se__item:hover .se__ico::before { width: 70%; height: 70%; }
@@ -1592,6 +1592,81 @@
 /* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
   .ico, .qs__ico, .se__ico { transition: color .3s ease; }
   .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
+/* ===== Liderança no celular: 2 por linha (foto em cima, cargo e nome embaixo); o selo fecha a última linha ===== */
+  @media (max-width: 639px) {
+    .ldr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; border-top: 0; margin-top: 36px; }
+    .ldr__card:not(.ldr__stats):not(.ldr__seal) { display: block; padding: 0; border-bottom: 0; }
+    .ldr__card:not(.ldr__stats):not(.ldr__seal) .ldr__role { margin: 12px 0 0; font-size: 12px; align-items: flex-start; }
+    .ldr__card:not(.ldr__stats):not(.ldr__seal) .ldr__role::before { margin-top: 5px; }
+    .ldr__card:not(.ldr__stats):not(.ldr__seal) .ldr__name { margin-top: 4px; font-size: 16px; line-height: 20px; }
+    .ldr__in-btn { width: 36px; height: 36px; right: 6px; bottom: 6px; }
+  }
+/* ===== Soluções: os serviços viram botões (fundo branco, borda, seta num quadrado; hover azul-marinho com seta no amarelo) ===== */
+  .pilar__list { display: flex; flex-direction: column; gap: max(calc(8 * var(--u)), 6px); margin-top: calc(20 * var(--u)); border-top: 0; }
+  .pilar__list a { height: auto; min-height: max(calc(48 * var(--u)), 44px); padding: 0 max(calc(6 * var(--u)), 5px) 0 max(calc(16 * var(--u)), 14px); border: 1px solid rgba(0, 60, 79, .16) !important;
+    background: #FFFFFF; color: #003C4F; font: 500 max(calc(15 * var(--u)), 14px) / 1.25 'Montserrat', sans-serif; box-shadow: 0 1px 2px rgba(0, 60, 79, .06);
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, translate .25s ease; }
+  .pilar__list span { padding: max(calc(10 * var(--u)), 8px) 0; }
+  .pilar__list svg { box-sizing: border-box; width: max(calc(36 * var(--u)), 32px) !important; height: max(calc(36 * var(--u)), 32px) !important; padding: max(calc(10 * var(--u)), 9px);
+    background: #F2F7F9; color: #003C4F; opacity: 1 !important; transition: background-color .25s ease, color .25s ease, transform .35s cubic-bezier(.22, 1, .36, 1) !important; }
+  .pilar__list a:hover, .pilar__list a:focus-visible { background: #003C4F; border-color: #003C4F !important; color: #FFFFFF; box-shadow: 0 10px 24px -12px rgba(0, 60, 79, .55); translate: 0 -1px; }
+  .pilar__list a:hover span, .pilar__list a:focus-visible span { transform: none; }
+  .pilar__list a:hover svg, .pilar__list a:focus-visible svg, .pilar--gold .pilar__list a:hover svg { background: #FBBA00; color: #003C4F !important; transform: none; }
+  .pilar__list a:active { translate: 0 0; }
+  @media (prefers-reduced-motion: reduce) { .pilar__list a, .pilar__list svg { transition: none !important; } }
+.pilar__list a:hover svg path, .pilar__list a:focus-visible svg path { transform: translate(1.5px, -1.5px); }
+  .pilar__list svg path { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+  @media (min-width: 640px) {
+    #solucoes .cards { height: auto; align-items: stretch; }
+    #solucoes .pilar { height: auto; display: flex; flex-direction: column; }
+    #solucoes .pilar__list { margin-top: auto; padding-top: calc(24 * var(--u)); }
+  }
+/* Operação integrada: só operação -> entregas */
+  @media (min-width: 1024px) { .int { grid-template-columns: calc(560 * var(--u)) 1fr calc(340 * var(--u)); } }
+  /* Quem somos: a foto entra por uma máscara que abre de baixo para cima enquanto a imagem recua de um zoom profundo; hover aproxima mais */
+  html.mv-on .qs2__photo.mk { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.77, 0, .18, 1); }
+  html.mv-on .qs2__photo.mk img { transform: scale(1.45); transition: transform 2.2s cubic-bezier(.16, 1, .3, 1); }
+  html.mv-on .qs2__photo.mk.mk-in { clip-path: inset(0 0 0 0); }
+  html.mv-on .qs2__photo.mk.mk-in img { transform: scale(1); }
+  .qs2__photo img { transition: transform 1.6s cubic-bezier(.16, 1, .3, 1) !important; }
+  .qs2__photo:hover img, html.mv-on .qs2__photo.mk.mk-in:hover img { transform: scale(1.1); }
+  @media (prefers-reduced-motion: reduce) { .qs2__photo:hover img { transform: none; } }
+  /* Soluções: respiro embaixo dos botões */
+  #solucoes .pilar { padding-bottom: max(calc(36 * var(--u)), 28px); }
+  /* Liderança no celular: o selo ocupa a linha inteira, com o selo à esquerda e o texto à direita */
+  @media (max-width: 639px) {
+    .ldr__card.ldr__seal { grid-column: 1 / -1; display: grid !important; grid-template-columns: 112px 1fr; align-items: center; gap: 0 18px !important; padding: 22px 20px !important; text-align: left; aspect-ratio: auto; }
+    .ldr__seal .seal { width: 112px !important; margin: 0 !important; }
+    .ldr__seal .seal__txt { margin: 0; max-width: none; }
+  }
+  @media (min-width: 1024px) { .int__lane .int__svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; grid-row: 2; } }
+  @media (max-width: 639px) { .ldr__seal::after { width: 28px; } .ldr__seal .seal__txt { padding-right: 18px; } }
+/* ===== Operação integrada: validação como um ponto de passagem (círculo amarelo com escudo) no início das linhas, sem pílula ===== */
+  .int__lane .int__cap--lane { padding: 0 !important; border: 0 !important; background: none !important; display: flex; align-items: center; gap: max(calc(12 * var(--u)), 10px); line-height: 1; }
+  .int__gate { flex: none; display: flex; align-items: center; justify-content: center; width: max(calc(48 * var(--u)), 40px); height: max(calc(48 * var(--u)), 40px); border-radius: 50%;
+    background: #FBBA00; color: #003C4F; box-shadow: 0 0 0 max(calc(7 * var(--u)), 6px) #003C4F, 0 0 0 max(calc(8 * var(--u)), 7px) rgba(251, 186, 0, .4); }
+  .int__gate svg { width: 50%; height: 50%; stroke-width: 1.75; }
+  .int__gate-t { padding: 4px 6px; background: #003C4F; color: #FBBA00; font: 500 max(calc(13 * var(--u)), 12px) / 1.2 'Montserrat', sans-serif; white-space: nowrap; }
+  @media (min-width: 1024px) {
+    .int__lane .int__cap--lane { left: 0 !important; transform: translate(-50%, -50%) !important; flex-direction: column; gap: max(calc(14 * var(--u)), 10px); }
+    .int__gate-t { position: absolute; top: 100%; left: 50%; transform: translateX(-12%); margin-top: max(calc(10 * var(--u)), 8px); white-space: normal; width: max-content; max-width: calc(120 * var(--u)); text-align: left; }
+  }
+  @media (max-width: 1023px) { .int__lane .int__cap--lane { white-space: nowrap; } }
+.int__cap--top { display: none; }
+  @media (min-width: 1024px) {
+    .int__lane .int__cap--top { display: block; grid-row: 1; margin: 0; text-align: center; color: #FBBA00; }
+    .int__lane .int__gate-t { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; margin: 0; }
+  }
 </style>
 </head>
 <body>
@@ -1798,7 +1873,7 @@
       </div>
     </div>
 
-    <p class="rede__note">Fonte: HLB International. Os totais da rede são a soma das cinco regiões.</p>
+    <p class="rede__note">Fonte: HLB International, Global Annual Review 2025. Os totais da rede são a soma das cinco regiões.</p>
   </div>
 </section>
 
@@ -1819,7 +1894,7 @@
     <div><dt>países</dt><dd>155</dd></div>
     <div><dt>pessoas</dt><dd>+58 mil</dd></div>
     <div><dt>escritórios</dt><dd>1.398</dd></div>
-    <div><dt>de receita global</dt><dd>US$ 6,7 <small>bi</small></dd></div>
+    <div><dt>de receita global</dt><dd>US$ 6,67 <small>bi</small></dd></div>
   </dl>
 </section>
 
@@ -1888,12 +1963,7 @@
       </div>
     </div>
 
-    <figure class="int" aria-label="Como a operação integrada funciona: origem dos dados, operação HLB Brasil e o que a empresa recebe">
-      <div class="int__col int__col--src">
-        <p class="int__cap">Origem dos dados</p>
-        <ul class="int__list"><li class="int__node" data-k="erp"><i data-lucide="database" aria-hidden="true"></i><div><p class="int__n">ERP do cliente</p><p class="int__d">Notas, títulos e cadastros, com experiência no ecossistema TOTVS</p></div></li><li class="int__node" data-k="fab"><i data-lucide="factory" aria-hidden="true"></i><div><p class="int__n">Fábrica e armazém</p><p class="int__d">MES e WMS conectados à gestão</p></div></li><li class="int__node" data-k="banco"><i data-lucide="landmark" aria-hidden="true"></i><div><p class="int__n">Bancos</p><p class="int__d">Pagamentos, retornos e conciliação</p></div></li><li class="int__node" data-k="gov"><i data-lucide="building-2" aria-hidden="true"></i><div><p class="int__n">Governo</p><p class="int__d">eSocial, FGTS Digital, Sefaz e prefeituras</p></div></li></ul>
-      </div>
-      <div class="int__col int__lane"><p class="int__cap int__cap--lane">captura automática</p><div class="int__mlane" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="int__base" d="M25 0 C25 55 50 45 50 100"/><path class="int__base" d="M75 0 C75 55 50 45 50 100"/><path class="int__flow" style="animation-delay:-0s" d="M25 0 C25 55 50 45 50 100"/><path class="int__flow" style="animation-delay:-0.9s" d="M75 0 C75 55 50 45 50 100"/></svg></div><svg class="int__svg" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true"><path class="int__base" d="M0 50 C60 50 60 200 120 200"/><path class="int__base" d="M0 150 C60 150 60 200 120 200"/><path class="int__base" d="M0 250 C60 250 60 200 120 200"/><path class="int__base" d="M0 350 C60 350 60 200 120 200"/><path class="int__flow" style="animation-delay:-0s" d="M0 50 C60 50 60 200 120 200"/><path class="int__flow" style="animation-delay:-0.45s" d="M0 150 C60 150 60 200 120 200"/><path class="int__flow" style="animation-delay:-0.9s" d="M0 250 C60 250 60 200 120 200"/><path class="int__flow" style="animation-delay:-1.35s" d="M0 350 C60 350 60 200 120 200"/></svg></div>
+    <figure class="int" aria-label="Como a operação integrada funciona: operação HLB Brasil e o que a empresa recebe">
       <div class="int__col int__col--hub">
         <p class="int__cap">Operação HLB Brasil</p>
         <div class="int__hub">
@@ -1901,7 +1971,7 @@
           <span class="int__core" aria-hidden="true"><i data-lucide="refresh-cw" aria-hidden="true"></i></span>
         </div>
       </div>
-      <div class="int__col int__lane"><p class="int__cap int__cap--lane">validado e entregue</p><div class="int__mlane" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="int__base" d="M50 0 C50 55 25 45 25 100"/><path class="int__base" d="M50 0 C50 55 75 45 75 100"/><path class="int__flow" style="animation-delay:-0s" d="M50 0 C50 55 25 45 25 100"/><path class="int__flow" style="animation-delay:-0.9s" d="M50 0 C50 55 75 45 75 100"/></svg></div><svg class="int__svg" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true"><path class="int__base" d="M0 200 C60 200 60 50 120 50"/><path class="int__base" d="M0 200 C60 200 60 150 120 150"/><path class="int__base" d="M0 200 C60 200 60 250 120 250"/><path class="int__base" d="M0 200 C60 200 60 350 120 350"/><path class="int__flow" style="animation-delay:-0s" d="M0 200 C60 200 60 50 120 50"/><path class="int__flow" style="animation-delay:-0.45s" d="M0 200 C60 200 60 150 120 150"/><path class="int__flow" style="animation-delay:-0.9s" d="M0 200 C60 200 60 250 120 250"/><path class="int__flow" style="animation-delay:-1.35s" d="M0 200 C60 200 60 350 120 350"/></svg></div>
+      <div class="int__col int__lane"><p class="int__cap int__cap--top" aria-hidden="true">validado e entregue</p><p class="int__cap int__cap--lane"><span class="int__gate" aria-hidden="true"><i data-lucide="shield-check"></i></span><span class="int__gate-t">validado e entregue</span></p><div class="int__mlane" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="int__base" d="M50 0 C50 55 25 45 25 100"/><path class="int__base" d="M50 0 C50 55 75 45 75 100"/><path class="int__flow" style="animation-delay:-0s" d="M50 0 C50 55 25 45 25 100"/><path class="int__flow" style="animation-delay:-0.9s" d="M50 0 C50 55 75 45 75 100"/></svg></div><svg class="int__svg" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true"><path class="int__base" d="M0 200 C60 200 60 50 120 50"/><path class="int__base" d="M0 200 C60 200 60 150 120 150"/><path class="int__base" d="M0 200 C60 200 60 250 120 250"/><path class="int__base" d="M0 200 C60 200 60 350 120 350"/><path class="int__flow" style="animation-delay:-0s" d="M0 200 C60 200 60 50 120 50"/><path class="int__flow" style="animation-delay:-0.45s" d="M0 200 C60 200 60 150 120 150"/><path class="int__flow" style="animation-delay:-0.9s" d="M0 200 C60 200 60 250 120 250"/><path class="int__flow" style="animation-delay:-1.35s" d="M0 200 C60 200 60 350 120 350"/></svg></div>
       <div class="int__col int__col--out">
         <p class="int__cap">O que você recebe</p>
         <ul class="int__list"><li class="int__node"><i data-lucide="calendar-check" aria-hidden="true"></i><div><p class="int__n">Obrigações no prazo</p><p class="int__d">Entregas acompanhadas, com alerta antes do vencimento</p></div></li><li class="int__node"><i data-lucide="layout-dashboard" aria-hidden="true"></i><div><p class="int__n">Painel da operação</p><p class="int__d">Volume, prazos e qualidade em um só lugar</p></div></li><li class="int__node"><i data-lucide="file-search" aria-hidden="true"></i><div><p class="int__n">Rastreabilidade</p><p class="int__d">Cada documento com origem, etapa e responsável</p></div></li><li class="int__node"><i data-lucide="chart-line" aria-hidden="true"></i><div><p class="int__n">Leitura do negócio</p><p class="int__d">Caixa, margem e risco tributário numa visão só</p></div></li></ul>
@@ -1923,44 +1993,37 @@
     </div>
     <ul class="ldr__grid">
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/odair-silva.webp" width="906" height="1174" loading="lazy" alt="Odair Silva">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Odair Silva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/odair-silva.webp" width="906" height="1174" loading="lazy" alt="Odair Silva"></div>
         <p class="ldr__role">Sócio de Tax &amp; BPS</p>
         <h3 class="ldr__name">Odair Silva</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/paulo-ianone.webp" width="906" height="1174" loading="lazy" alt="Paulo Ianone">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Paulo Ianone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/paulo-ianone.webp" width="906" height="1174" loading="lazy" alt="Paulo Ianone"></div>
         <p class="ldr__role">Sócio de Tax &amp; BPS</p>
         <h3 class="ldr__name">Paulo Ianone</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/jose-henrique-lopes-sem-broche.png" width="906" height="1174" loading="lazy" alt="José Henrique">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de José Henrique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/jose-henrique-lopes-sem-broche.png" width="906" height="1174" loading="lazy" alt="José Henrique"></div>
         <p class="ldr__role">Sócio de Tax &amp; BPS</p>
         <h3 class="ldr__name">José Henrique</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/renato-sella.webp" width="906" height="1174" loading="lazy" alt="Renato Sella">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Renato Sella"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/renato-sella.webp" width="906" height="1174" loading="lazy" alt="Renato Sella"></div>
         <p class="ldr__role">Sócio de BPS</p>
         <h3 class="ldr__name">Renato Sella</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/charles-ferreira.webp" width="906" height="1174" loading="lazy" alt="Charles Ferreira">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Charles Ferreira"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/charles-ferreira.webp" width="906" height="1174" loading="lazy" alt="Charles Ferreira"></div>
         <p class="ldr__role">Sócio de Tax</p>
         <h3 class="ldr__name">Charles Ferreira</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/ricardo-costa.webp" width="906" height="1174" loading="lazy" alt="Ricardo Costa">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Ricardo Costa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/ricardo-costa.webp" width="906" height="1174" loading="lazy" alt="Ricardo Costa"></div>
         <p class="ldr__role">Sócio de Labor</p>
         <h3 class="ldr__name">Ricardo Costa</h3>
       </li>
       <li class="ldr__card">
-        <div class="ldr__photo"><img src="assets/lider/vitor-pina-restaurada.png" width="906" height="1174" loading="lazy" alt="Vitor Pina">
-          <a class="ldr__in-btn" href="#" data-pendente aria-label="LinkedIn de Vitor Pina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
+        <div class="ldr__photo"><img src="assets/lider/vitor-pina-restaurada.png" width="906" height="1174" loading="lazy" alt="Vitor Pina"></div>
         <p class="ldr__role">Diretor de Tax</p>
         <h3 class="ldr__name">Vitor Pina</h3>
       </li>
@@ -2328,6 +2391,61 @@
       }
     });
   })();
+</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  document.querySelectorAll('.qs2__photo').forEach((ph) => { ph.classList.add('mk'); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); ph.classList.add('mk-in'); } }, { threshold: .2 }).observe(ph.parentElement); }); // observa o pai: um elemento todo recortado conta como invisível
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
 </script>
 </body>
 </html>

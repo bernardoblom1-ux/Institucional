@@ -524,6 +524,44 @@
 /* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
   .ico, .qs__ico, .se__ico { transition: color .3s ease; }
   .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
+  .step .ico { background: #003C4F !important; box-shadow: 0 0 0 calc(12 * var(--u, 1px)) #003C4F; }
+/* ===== Bloco generalista: título à esquerda, quatro pontos com ícone à direita ===== */
+  .cell.gen { display: grid; grid-template-columns: calc(380 * var(--u)) 1fr; gap: calc(72 * var(--u)); align-items: start; padding: calc(52 * var(--u)) calc(56 * var(--u)) !important;
+    background: #F2F7F9 !important; border-color: transparent !important; color: #003C4F; }
+  .gen__t { margin: 0; font: 500 calc(var(--t3) * var(--u)) / calc(var(--t3-lh) * var(--u)) "Montserrat", sans-serif; }
+  .gen__s { margin: calc(14 * var(--u)) 0 0; font: 400 max(calc(16 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  .gen__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(36 * var(--u)) calc(44 * var(--u)); }
+  .gen__list li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: calc(20 * var(--u)); align-items: start; padding-top: calc(24 * var(--u)); border-top: 1px solid #C9DCE3; }
+  .gen__list .ico { grid-row: span 2; }
+  .gen__list h4 { margin: 0; font: 500 max(calc(19 * var(--u)), 16px) / 1.3 "Montserrat", sans-serif; }
+  .gen__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  @media (max-width: 1023px) { .cell.gen { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px !important; } .gen__list { gap: 24px 28px; } .gen__list li { column-gap: 16px; padding-top: 20px; } }
+  @media (max-width: 639px) { .gen__list { grid-template-columns: 1fr; gap: 20px; } }
+
+  /* ===== Reforma: linha do tempo em quatro marcos ===== */
+  .cell.mtl { padding: calc(52 * var(--u)) calc(56 * var(--u)) !important; background: #F2F7F9 !important; border-color: transparent !important; color: #003C4F; }
+  .cell.mtl figcaption { max-width: calc(720 * var(--u)); }
+  .mtl__list { list-style: none; margin: calc(44 * var(--u)) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(32 * var(--u)); }
+  .mtl__list li { position: relative; padding-top: calc(28 * var(--u)); border-top: 2px solid #C9DCE3; }
+  .mtl__list li::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: #FBBA00; }
+  .mtl__list li:last-child { border-top-color: #003C4F; }
+  .mtl__y { display: block; font: 500 max(calc(30 * var(--u)), 22px) / 1.1 "Montserrat", sans-serif; color: #005A77; }
+  .mtl__list h4 { margin: calc(14 * var(--u)) 0 0; font: 500 max(calc(19 * var(--u)), 16px) / 1.3 "Montserrat", sans-serif; }
+  .mtl__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  @media (max-width: 1023px) { .cell.mtl { padding: 32px 24px !important; } .mtl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; } }
+  @media (max-width: 639px) { .mtl__list { grid-template-columns: 1fr; gap: 0; margin-top: 28px; }
+    .mtl__list li { border-top: 0; border-left: 2px solid #C9DCE3; padding: 0 0 24px 22px; } .mtl__list li:last-child { border-left-color: #003C4F; padding-bottom: 0; }
+    .mtl__list li::before { left: -7px; top: 4px; } .mtl__list h4 { margin-top: 8px; } }
 </style>
 </head>
 <body>
@@ -585,23 +623,18 @@
         <p class="lead">Os tributos federais saem de uma vez, em 2027. Os estaduais e municipais saem aos poucos, entre 2029 e 2032.</p>
       </header>
       <div class="bento">
-        <figure class="cell viz c-12" data-reveal style="margin:0">
-          <div class="viz__side">
-            <figcaption><h3 class="race__title">A transição, ano a ano</h3><p class="race__sub">Escolha um ano ou veja a sequência</p></figcaption>
-            <p class="race__clock"><span class="race__num v__num">2026</span><span class="race__unit">ano</span></p>
-            <p class="viz__note v__note" aria-live="polite">Ano de teste: CBS de 0,9% e IBS de 0,1%, sem recolhimento efetivo para quem cumpre as obrigações acessórias.</p>
-            <div class="race__foot"><button class="race__replay v__replay" type="button"><i data-lucide="rotate-ccw" class="i" aria-hidden="true"></i>Ver de novo</button></div>
-          </div>
-          <div class="viz__plot">
-            <div class="yrs" role="group" aria-label="Ano"><button type="button" data-y="2026" aria-pressed="true">2026</button><button type="button" data-y="2027" aria-pressed="false">2027</button><button type="button" data-y="2028" aria-pressed="false">2028</button><button type="button" data-y="2029" aria-pressed="false">2029</button><button type="button" data-y="2030" aria-pressed="false">2030</button><button type="button" data-y="2031" aria-pressed="false">2031</button><button type="button" data-y="2032" aria-pressed="false">2032</button><button type="button" data-y="2033" aria-pressed="false">2033</button></div>
-            <div class="mix"><p class="mix__h"><span>Tributos federais</span><span class="m1">PIS, Cofins e IPI → CBS</span></p><div class="mix__bar" data-k="fed"><span class="mix__old">PIS, Cofins, IPI</span><span class="mix__new">CBS</span></div></div>
-            <div class="mix"><p class="mix__h"><span>Tributos estaduais e municipais</span><span class="m2">ICMS e ISS → IBS</span></p><div class="mix__bar" data-k="est"><span class="mix__old">ICMS, ISS</span><span class="mix__new">IBS</span></div></div>
-            <p class="src">Participação de cada regime em cada ano. Fonte: EC 132/2023 e LC 214/2025.</p>
-          </div>
-        </figure>
         <div class="cell fact c-4 t-6" data-reveal><span class="ico"><i data-lucide="git-merge" class="i" aria-hidden="true"></i></span><p class="fact__num">5 → 3</p><p class="fact__txt">PIS, Cofins, IPI, ICMS e ISS dão lugar a CBS, IBS e Imposto Seletivo.</p><p class="src">EC 132/2023.</p></div>
         <div class="cell fact c-4 t-6" data-reveal style="--d:100ms"><span class="ico"><i data-lucide="split" class="i" aria-hidden="true"></i></span><p class="fact__num">Split</p><p class="fact__txt">O tributo é separado no momento do pagamento, pela instituição financeira.</p><p class="src">LC 214/2025.</p></div>
         <div class="cell fact c-4 t-6" data-reveal style="--d:200ms"><span class="ico"><i data-lucide="building-2" class="i" aria-hidden="true"></i></span><p class="fact__num">8</p><p class="fact__txt">áreas da empresa impactadas, do tributário ao jurídico.</p><p class="src">HLB Brasil.</p></div>
+        <figure class="cell mtl c-12" data-reveal style="margin:0">
+          <figcaption><h3 class="gen__t">Como a transição acontece</h3><p class="gen__s">Os dois sistemas convivem até 2033. Cada etapa pede ajustes na apuração, nos sistemas e nos contratos.</p></figcaption>
+          <ol class="mtl__list">
+            <li><span class="mtl__y">2026</span><h4>Ano de teste</h4><p>CBS e IBS passam a aparecer nas notas fiscais.</p></li>
+            <li><span class="mtl__y">2027</span><h4>Mudam os federais</h4><p>PIS e Cofins dão lugar à CBS, e entra o Imposto Seletivo.</p></li>
+            <li><span class="mtl__y">2029 a 2032</span><h4>Transição gradual</h4><p>ICMS e ISS diminuem a cada ano, enquanto o IBS cresce.</p></li>
+            <li><span class="mtl__y">2033</span><h4>Novo sistema</h4><p>CBS, IBS e Imposto Seletivo em vigor plenamente.</p></li>
+          </ol>
+        </figure>
       </div>
     </div>
   </section>
@@ -730,27 +763,6 @@
     new IntersectionObserver(([e]) => { if (pause.getAttribute('aria-pressed') === 'true') return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
     const fmt = new Intl.NumberFormat('pt-BR');
 
-    // Reforma: a transição ano a ano; a sequência roda sozinha uma vez e cada ano pode ser escolhido
-    (() => {
-      const box = document.querySelector('.viz'), num = box.querySelector('.v__num'), note = box.querySelector('.v__note'), bts = [...box.querySelectorAll('.yrs button')];
-      const Y = [[2026,0.9,100,"Ano de teste: CBS de 0,9% e IBS de 0,1%, sem recolhimento efetivo para quem cumpre as obrigações acessórias."],[2027,100,100,"A CBS substitui PIS e Cofins. Começa o Imposto Seletivo, e o IPI vai a zero, exceto na Zona Franca de Manaus."],[2028,100,100,"ICMS e ISS seguem integrais; o IBS continua em teste."],[2029,100,90,"Começa a transição do IBS: ICMS e ISS caem para 90% das alíquotas atuais."],[2030,100,80,"ICMS e ISS a 80%; o IBS sobe na mesma proporção."],[2031,100,70,"ICMS e ISS a 70%; o IBS sobe na mesma proporção."],[2032,100,60,"Último ano de convivência: ICMS e ISS a 60%."],[2033,100,0,"Novo sistema: extinção do ICMS e do ISS, com a cobrança integral do IBS."]];
-      const bar = (k, oldPct) => { const b = box.querySelector('[data-k="' + k + '"]'); b.querySelector('.mix__old').style.flexBasis = oldPct + '%'; b.querySelector('.mix__old').style.color = oldPct < 12 ? 'transparent' : ''; b.querySelector('.mix__new').style.flexBasis = (100 - oldPct) + '%'; };
-      const set = (i) => {
-        const [y, fedNew, estOld, txt] = Y[i];
-        num.textContent = y; note.textContent = txt;
-        bar('fed', Math.max(0, 100 - fedNew)); bar('est', estOld);
-        box.querySelector('.m1').textContent = y === 2026 ? 'CBS em teste (0,9%)' : 'CBS no lugar de PIS e Cofins';
-        box.querySelector('.m2').textContent = estOld === 100 ? 'ICMS e ISS integrais' : estOld === 0 ? 'IBS integral' : 'ICMS e ISS a ' + estOld + '%';
-        bts.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-      };
-      let tm = [];
-      const play = () => { tm.forEach(clearTimeout); tm = []; set(0); if (reduce) return set(Y.length - 1); Y.forEach((_, i) => tm.push(setTimeout(() => set(i), i * 1300))); };
-      bts.forEach((b, i) => b.addEventListener('click', () => { tm.forEach(clearTimeout); set(i); }));
-      box.querySelector('.v__replay').addEventListener('click', play);
-      set(0);
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 }).observe(box);
-    })();
-
     // Chamada final: vídeos em fusão a cada 7 s; só tocam com a seção na tela
     (() => {
       const sec = document.querySelector('.cta-vid'), vids = [...sec.querySelectorAll('video')], bars = [...sec.querySelectorAll('.cvp__bars i')], count = sec.querySelector('.cvp__count');
@@ -796,5 +808,59 @@
 </script>
 
 <script>document.querySelectorAll('.ft [data-pendente]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
+</script>
 </body>
 </html>

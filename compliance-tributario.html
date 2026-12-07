@@ -522,6 +522,16 @@
   .race .race__axis i span { font-size: max(calc(12 * var(--u)), 12px) !important; }
   .race .race__replay { min-height: 44px; }
   .race .race__num { line-height: 1; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -623,41 +633,10 @@
     </div>
   </section>
 
-  <!-- 02 Em pauta (fatos do material institucional; os cards podem receber links de notícias) -->
-  <section class="wrap soft" id="em-pauta" aria-labelledby="pauta-h">
-    <div class="in">
-      <p class="sec__label" data-reveal><b>02</b> Em pauta</p>
-      <header class="head" data-reveal>
-        <h2 class="title" id="pauta-h"><span>O que está mudando</span> <span>na conformidade.</span></h2>
-        <p class="lead">A Reforma Tributária não simplifica de imediato: até 2032, as empresas apuram o regime antigo e o novo lado a lado.</p>
-      </header>
-      <div class="bento">
-        <article class="cell new c-4" data-reveal>
-          <div class="new__top"><span class="new__tag">Reforma Tributária</span><span class="ico"><i data-lucide="newspaper" class="i" aria-hidden="true"></i></span></div>
-          <h3 class="new__title">CBS e IBS entram em fase de teste em 2026</h3>
-          <p class="new__txt">A alíquota de teste é de 0,9% de CBS e 0,1% de IBS, e os novos tributos já precisam aparecer nos documentos fiscais.</p>
-          <p class="src">EC 132/2023 e LC 214/2025.</p>
-        </article>
-        <article class="cell new c-4" data-reveal style="--d:100ms">
-          <div class="new__top"><span class="new__tag">Obrigações</span><span class="ico"><i data-lucide="calendar-days" class="i" aria-hidden="true"></i></span></div>
-          <h3 class="new__title">Dois sistemas apurados em paralelo até 2032</h3>
-          <p class="new__txt">Regime atual e novo convivem durante a transição: mais apurações, mais conferências e mais pontos de erro em cada entrega.</p>
-          <p class="src">EC 132/2023 e LC 214/2025.</p>
-        </article>
-        <article class="cell new c-4" data-reveal style="--d:200ms">
-          <div class="new__top"><span class="new__tag">Contencioso</span><span class="ico"><i data-lucide="triangle-alert" class="i" aria-hidden="true"></i></span></div>
-          <h3 class="new__title">Disputas tributárias equivalem a 74,8% do PIB</h3>
-          <p class="new__txt">O contencioso brasileiro é centenas de vezes maior que a média da OCDE. Entregar certo e no prazo é a primeira proteção contra autuações.</p>
-          <p class="src">Insper · OCDE.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 O que entregamos -->
+  <!-- 02 O que entregamos -->
   <section class="wrap guides" id="entregas" aria-labelledby="ent-h">
     <div class="in">
-      <p class="sec__label" data-reveal><b>03</b> O que entregamos</p>
+      <p class="sec__label" data-reveal><b>02</b> O que entregamos</p>
       <header class="head" data-reveal>
         <h2 class="title" id="ent-h"><span>Cada tributo apurado,</span> <span>cada obrigação no prazo.</span></h2>
         <p class="lead">Cinco frentes que cobrem a rotina fiscal da empresa, dos tributos sobre o consumo à folha, com CBS e IBS já em paralelo.</p>
@@ -868,5 +847,59 @@
 </script>
 
 <script>document.querySelectorAll('.ft [data-pendente]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
+</script>
 </body>
 </html>

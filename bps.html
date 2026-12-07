@@ -524,6 +524,29 @@
 /* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
   .ico, .qs__ico, .se__ico { transition: color .3s ease; }
   .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
+  .step .ico { background: #003C4F !important; box-shadow: 0 0 0 calc(12 * var(--u, 1px)) #003C4F; }
+/* ===== Bloco generalista: título à esquerda, quatro pontos com ícone à direita ===== */
+  .cell.gen { display: grid; grid-template-columns: calc(380 * var(--u)) 1fr; gap: calc(72 * var(--u)); align-items: start; padding: calc(52 * var(--u)) calc(56 * var(--u)) !important;
+    background: #F2F7F9 !important; border-color: transparent !important; color: #003C4F; }
+  .gen__t { margin: 0; font: 500 calc(var(--t3) * var(--u)) / calc(var(--t3-lh) * var(--u)) "Montserrat", sans-serif; }
+  .gen__s { margin: calc(14 * var(--u)) 0 0; font: 400 max(calc(16 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  .gen__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(36 * var(--u)) calc(44 * var(--u)); }
+  .gen__list li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: calc(20 * var(--u)); align-items: start; padding-top: calc(24 * var(--u)); border-top: 1px solid #C9DCE3; }
+  .gen__list .ico { grid-row: span 2; }
+  .gen__list h4 { margin: 0; font: 500 max(calc(19 * var(--u)), 16px) / 1.3 "Montserrat", sans-serif; }
+  .gen__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  @media (max-width: 1023px) { .cell.gen { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px !important; } .gen__list { gap: 24px 28px; } .gen__list li { column-gap: 16px; padding-top: 20px; } }
+  @media (max-width: 639px) { .gen__list { grid-template-columns: 1fr; gap: 20px; } }
 </style>
 </head>
 <body>
@@ -582,32 +605,21 @@
       <p class="sec__label" data-reveal><b>01</b> O cenário</p>
       <header class="head" data-reveal>
         <h2 class="title" id="cen-h"><span>Processo manual</span> <span>não acompanha o crescimento.</span></h2>
-        <p class="lead">Quando a operação cresce, cada etapa manual vira gargalo, custo e risco. Automatizamos do dado de origem à entrega.</p>
+        <p class="lead">Quando a operação cresce, cada etapa manual vira gargalo, custo e risco. Com o BPS, a rotina sai de dentro de casa e a equipe volta o foco para o negócio.</p>
       </header>
       <div class="bento">
-        <figure class="cell viz c-12" data-reveal style="margin:0">
-          <div class="viz__side">
-            <figcaption><h3 class="race__title">Da origem à entrega</h3><p class="race__sub">Um documento passando pelo fluxo BPS</p></figcaption>
-            <p class="race__clock"><span class="race__num v__num">01</span><span class="race__unit">de 05 etapas</span></p>
-            <p class="viz__note v__note" aria-live="polite">ERP do cliente: notas, títulos e cadastros na origem.</p>
-            <div class="race__foot"><button class="race__replay v__replay" type="button"><i data-lucide="rotate-ccw" class="i" aria-hidden="true"></i>Ver de novo</button></div>
-          </div>
-          <div class="viz__plot">
-            <div class="pipe" aria-hidden="true"><span class="pipe__line"></span><span class="pipe__doc"></span>
-              <div class="pipe__st"><span class="pipe__ic"><i data-lucide="database" class="i"></i></span><div><b>ERP do cliente</b><br><small>Notas, títulos e cadastros na origem</small></div><em>integrado</em></div>
-              <div class="pipe__st"><span class="pipe__ic"><i data-lucide="scan-line" class="i"></i></span><div><b>Captura automática</b><br><small>Dados coletados sem digitação</small></div><em>capturado</em></div>
-              <div class="pipe__st"><span class="pipe__ic"><i data-lucide="cpu" class="i"></i></span><div><b>Processamento HLB</b><br><small>Regras, cruzamento e escrituração</small></div><em>processado</em></div>
-              <div class="pipe__st"><span class="pipe__ic"><i data-lucide="shield-check" class="i"></i></span><div><b>Validação</b><br><small>Conferência técnica e consistência</small></div><em>validado</em></div>
-              <div class="pipe__st"><span class="pipe__ic"><i data-lucide="bell-ring" class="i"></i></span><div><b>Monitoramento</b><br><small>Entregas e alertas no prazo</small></div><em>entregue</em></div>
-            </div>
-            <div class="cases">
-              <div class="case"><b>+50%</b><span>de produtividade nas operações de um varejo de moda</span></div>
-              <div class="case"><b>+15%</b><span>de produtividade no centro de distribuição de uma indústria alimentícia</span></div>
-              <div class="case"><b>10 → 3</b><span>dias de ciclo de produção numa manufatura, com +24% de OEE</span></div>
-            </div>
-            <p class="src">Resultados de projetos de automação com ERP TOTVS. Nomes de clientes preservados.</p>
-          </div>
-        </figure>
+<div class="cell gen c-12" data-reveal>
+          <div><h3 class="gen__t">O que o BPS terceirizado proporciona</h3><p class="gen__s">Menos tempo com rotina, mais tempo com o que faz a empresa crescer.</p></div>
+          <ul class="gen__list">
+            <li><span class="ico"><i data-lucide="gauge" class="i" aria-hidden="true"></i></span><h4>Eficiência</h4><p>Processos padronizados e automatizados, com menos retrabalho e custo previsível.</p></li>
+            <li><span class="ico"><i data-lucide="target" class="i" aria-hidden="true"></i></span><h4>Foco no core business</h4><p>A equipe deixa a rotina de backoffice e se dedica ao negócio.</p></li>
+            <li><span class="ico"><i data-lucide="trending-up" class="i" aria-hidden="true"></i></span><h4>Escala sem inchar a estrutura</h4><p>A operação acompanha o crescimento sem novas contratações.</p></li>
+            <li><span class="ico"><i data-lucide="shield-check" class="i" aria-hidden="true"></i></span><h4>Segurança e conformidade</h4><p>Especialistas e tecnologia garantindo cada entrega no prazo.</p></li>
+          </ul>
+        </div>
+        <div class="cell fact c-4 t-6" data-reveal><span class="ico"><i data-lucide="shopping-bag" class="i" aria-hidden="true"></i></span><p class="fact__num">+50%</p><p class="fact__txt">de produtividade nas operações de um varejo de moda.</p><p class="src">Projetos de automação com ERP TOTVS.</p></div>
+        <div class="cell fact c-4 t-6" data-reveal style="--d:100ms"><span class="ico"><i data-lucide="package" class="i" aria-hidden="true"></i></span><p class="fact__num">+15%</p><p class="fact__txt">de produtividade no centro de distribuição de uma indústria alimentícia.</p><p class="src">Projetos de automação com ERP TOTVS.</p></div>
+        <div class="cell fact c-4 t-6" data-reveal style="--d:200ms"><span class="ico"><i data-lucide="factory" class="i" aria-hidden="true"></i></span><p class="fact__num">10 → 3</p><p class="fact__txt">dias de ciclo de produção numa manufatura, com +24% de OEE.</p><p class="src">Projetos de automação com ERP TOTVS.</p></div>
       </div>
     </div>
   </section>
@@ -736,22 +748,6 @@
     new IntersectionObserver(([e]) => { if (pause.getAttribute('aria-pressed') === 'true') return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
     const fmt = new Intl.NumberFormat('pt-BR');
 
-    // BPS: um documento percorre as cinco etapas; cada uma acende e recebe o seu status
-    (() => {
-      const box = document.querySelector('.viz'), num = box.querySelector('.v__num'), note = box.querySelector('.v__note'), doc = box.querySelector('.pipe__doc'), st = [...box.querySelectorAll('.pipe__st')];
-      const P = [["ERP do cliente","Notas, títulos e cadastros na origem"],["Captura automática","Dados coletados sem digitação"],["Processamento HLB","Regras, cruzamento e escrituração"],["Validação","Conferência técnica e consistência"],["Monitoramento","Entregas e alertas no prazo"]];
-      const set = (i) => {
-        doc.style.left = (10 + i * 20) + '%';
-        st.forEach((s, j) => { s.classList.toggle('is-on', j === i); s.classList.toggle('is-done', j <= i); });
-        num.textContent = String(i + 1).padStart(2, '0'); note.textContent = P[i][0] + ': ' + P[i][1].toLowerCase() + '.';
-        if (i === P.length - 1) note.textContent = 'Entregue no prazo. Pendências voltam ao processamento, com alerta à equipe.';
-      };
-      let tm = [];
-      const play = () => { tm.forEach(clearTimeout); tm = []; st.forEach((s) => s.classList.remove('is-on', 'is-done')); if (reduce) return set(P.length - 1); P.forEach((_, i) => tm.push(setTimeout(() => set(i), 300 + i * 1200))); };
-      box.querySelector('.v__replay').addEventListener('click', play);
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 }).observe(box);
-    })();
-
     // Chamada final: vídeos em fusão a cada 7 s; só tocam com a seção na tela
     (() => {
       const sec = document.querySelector('.cta-vid'), vids = [...sec.querySelectorAll('video')], bars = [...sec.querySelectorAll('.cvp__bars i')], count = sec.querySelector('.cvp__count');
@@ -797,5 +793,59 @@
 </script>
 
 <script>document.querySelectorAll('.ft [data-pendente]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
+</script>
 </body>
 </html>

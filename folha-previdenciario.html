@@ -516,6 +516,29 @@
 /* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
   .ico, .qs__ico, .se__ico { transition: color .3s ease; }
   .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
+  .step .ico { background: #003C4F !important; box-shadow: 0 0 0 calc(12 * var(--u, 1px)) #003C4F; }
+/* ===== Bloco generalista: título à esquerda, quatro pontos com ícone à direita ===== */
+  .cell.gen { display: grid; grid-template-columns: calc(380 * var(--u)) 1fr; gap: calc(72 * var(--u)); align-items: start; padding: calc(52 * var(--u)) calc(56 * var(--u)) !important;
+    background: #F2F7F9 !important; border-color: transparent !important; color: #003C4F; }
+  .gen__t { margin: 0; font: 500 calc(var(--t3) * var(--u)) / calc(var(--t3-lh) * var(--u)) "Montserrat", sans-serif; }
+  .gen__s { margin: calc(14 * var(--u)) 0 0; font: 400 max(calc(16 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  .gen__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(36 * var(--u)) calc(44 * var(--u)); }
+  .gen__list li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: calc(20 * var(--u)); align-items: start; padding-top: calc(24 * var(--u)); border-top: 1px solid #C9DCE3; }
+  .gen__list .ico { grid-row: span 2; }
+  .gen__list h4 { margin: 0; font: 500 max(calc(19 * var(--u)), 16px) / 1.3 "Montserrat", sans-serif; }
+  .gen__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  @media (max-width: 1023px) { .cell.gen { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px !important; } .gen__list { gap: 24px 28px; } .gen__list li { column-gap: 16px; padding-top: 20px; } }
+  @media (max-width: 639px) { .gen__list { grid-template-columns: 1fr; gap: 20px; } }
 </style>
 </head>
 <body>
@@ -574,26 +597,18 @@
       <p class="sec__label" data-reveal><b>01</b> O cenário</p>
       <header class="head" data-reveal>
         <h2 class="title" id="cen-h"><span>Um erro na folha</span> <span>se repete em cada obrigação.</span></h2>
-        <p class="lead">Os eventos do eSocial alimentam a DCTFWeb e o FGTS Digital. Uma rubrica mal parametrizada vira divergência em todas as entregas e guias do mês.</p>
+        <p class="lead">Folha, eSocial, DCTFWeb e FGTS Digital estão conectados: um erro na origem aparece em todas as entregas do mês.</p>
       </header>
       <div class="bento">
-        <figure class="cell chain c-12" data-reveal style="margin:0">
-          <div class="chain__side">
-            <figcaption><h3 class="race__title">O caminho de uma rubrica errada</h3><p class="race__sub">Da folha às guias de recolhimento</p></figcaption>
-            <p class="race__clock" aria-hidden="true"><span class="race__num chain__num">0</span><span class="race__unit">entregas afetadas</span></p>
-            <p class="race__status chain__status" aria-hidden="true">Uma rubrica errada entra na folha…</p>
-            <p class="sr-only">Um erro em uma rubrica da folha chega ao eSocial, à DCTFWeb e ao FGTS Digital, e daí ao DARF previdenciário e à guia do FGTS: cinco entregas afetadas.</p>
-            <div class="race__foot"><button class="race__replay chain__replay" type="button"><i data-lucide="rotate-ccw" class="i" aria-hidden="true"></i>Ver de novo</button></div>
-          </div>
-          <div class="chain__map" aria-hidden="true">
-            <svg class="chain__lines"></svg>
-            <div class="chain__col"><p class="chain__h">Origem</p><span class="node node--src" data-k="folha"><i data-lucide="users" class="i"></i>Folha de pagamento</span><span class="node node--src node--off" data-k="serv"><i data-lucide="briefcase" class="i"></i>Serviços tomados</span></div>
-            <div class="chain__col"><p class="chain__h">Escrituração</p><span class="node" data-k="esocial"><i data-lucide="file-text" class="i"></i>eSocial</span><span class="node node--off" data-k="reinf"><i data-lucide="file-text" class="i"></i>EFD-Reinf</span></div>
-            <div class="chain__col"><p class="chain__h">Apuração</p><span class="node" data-k="dctf"><i data-lucide="calculator" class="i"></i>DCTFWeb</span><span class="node" data-k="fgts"><i data-lucide="calculator" class="i"></i>FGTS Digital</span></div>
-            <div class="chain__col"><p class="chain__h">Recolhimento</p><span class="node" data-k="darf"><i data-lucide="receipt" class="i"></i>DARF previdenciário</span><span class="node" data-k="guia"><i data-lucide="receipt" class="i"></i>Guia do FGTS</span></div>
-          </div>
-          <ul class="chain__alerts" aria-live="polite" aria-label="Alertas"></ul>
-        </figure>
+<div class="cell gen c-12" data-reveal>
+          <div><h3 class="gen__t">Folha de pagamento feita em conformidade</h3><p class="gen__s">Conferimos a folha do cálculo ao recolhimento, para que ela esteja certa antes de virar obrigação.</p></div>
+          <ul class="gen__list">
+            <li><span class="ico"><i data-lucide="calculator" class="i" aria-hidden="true"></i></span><h4>Cálculo correto</h4><p>Proventos, descontos e encargos conferidos a cada competência.</p></li>
+            <li><span class="ico"><i data-lucide="file-check" class="i" aria-hidden="true"></i></span><h4>eSocial consistente</h4><p>Eventos enviados no prazo e alinhados ao que foi pago.</p></li>
+            <li><span class="ico"><i data-lucide="receipt" class="i" aria-hidden="true"></i></span><h4>Recolhimentos em dia</h4><p>INSS, FGTS e IRRF apurados e pagos corretamente.</p></li>
+            <li><span class="ico"><i data-lucide="shield-check" class="i" aria-hidden="true"></i></span><h4>Passivo sob controle</h4><p>Riscos trabalhistas e previdenciários identificados antes da fiscalização.</p></li>
+          </ul>
+        </div>
         <div class="cell fact c-4 t-6" data-reveal>
           <span class="ico"><i data-lucide="trending-up" class="i" aria-hidden="true"></i></span>
           <p class="fact__num"><small style="margin:0 4px 0 0">+R$</small><span data-count="1">1</span><small>bi</small></p>
@@ -754,50 +769,6 @@
     new IntersectionObserver(([e]) => { if (pause.getAttribute('aria-pressed') === 'true') return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
     const fmt = new Intl.NumberFormat('pt-BR');
 
-    // O caminho de uma rubrica errada: o pulso sai da folha e acende cada entrega afetada, em ordem.
-    (() => {
-      const box = document.querySelector('.chain'), map = box.querySelector('.chain__map'), svg = map.querySelector('.chain__lines');
-      const num = box.querySelector('.chain__num'), status = box.querySelector('.chain__status');
-      const E = [['folha','esocial'],['serv','reinf'],['esocial','dctf'],['reinf','dctf'],['esocial','fgts'],['dctf','darf'],['fgts','guia']];
-      const HIT = [['folha','esocial'],['esocial','dctf'],['esocial','fgts'],['dctf','darf'],['fgts','guia']];
-      const node = (k) => map.querySelector('[data-k="' + k + '"]');
-      const draw = () => {
-        const M = map.getBoundingClientRect();
-        svg.setAttribute('viewBox', '0 0 ' + M.width + ' ' + M.height);
-        svg.innerHTML = E.map(([a, b]) => {
-          const A = node(a).getBoundingClientRect(), B = node(b).getBoundingClientRect();
-          const x1 = A.right - M.left, y1 = A.top + A.height / 2 - M.top, x2 = B.left - M.left, y2 = B.top + B.height / 2 - M.top, mx = (x1 + x2) / 2;
-          const hit = HIT.some(([p, q]) => p === a && q === b);
-          return '<path class="edge' + (hit ? ' edge--hit' : '') + '" data-e="' + a + '-' + b + '" d="M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2 + '"/>';
-        }).join('');
-      };
-      draw(); new ResizeObserver(draw).observe(map);
-      const steps = [
-        ['folha', null, 0, 'Uma rubrica errada entra na folha…', 'Folha de pagamento', 'Rubrica parametrizada com erro'],
-        ['esocial', 'folha-esocial', 1, 'O erro vai para os eventos do eSocial.', 'eSocial', 'Eventos enviados com a base errada'],
-        ['dctf', 'esocial-dctf', 2, 'A DCTFWeb apura contribuições com a base errada.', 'DCTFWeb', 'Contribuições apuradas sobre a base errada'],
-        ['fgts', 'esocial-fgts', 3, 'O FGTS Digital calcula o depósito sobre o mesmo erro.', 'FGTS Digital', 'Depósito calculado sobre o mesmo erro'],
-        ['darf', 'dctf-darf', 4, 'O DARF previdenciário sai com o valor errado.', 'DARF previdenciário', 'Recolhimento com valor errado'],
-        ['guia', 'fgts-guia', 5, 'A guia do FGTS também. Cinco entregas afetadas por uma rubrica.', 'Guia do FGTS', 'Recolhimento com valor errado'],
-      ];
-      let timers = [];
-      const alerts = box.querySelector('.chain__alerts');
-      const ICON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
-      const notify = (title, msg, origin) => { const li = document.createElement('li'); li.className = 'alert' + (origin ? ' alert--origin' : ''); li.innerHTML = ICON + '<span><b>' + title + '</b>' + msg + '</span>'; alerts.appendChild(li); };
-      const reset = () => { timers.forEach(clearTimeout); timers = []; map.querySelectorAll('.is-err').forEach((n) => n.classList.remove('is-err')); alerts.innerHTML = ''; box.classList.remove('is-end'); svg.querySelectorAll('.is-run').forEach((p) => p.classList.remove('is-run')); num.textContent = '0'; };
-      const run = () => {
-        reset();
-        const last = () => { box.classList.add('is-end'); };
-        if (reduce) { steps.forEach(([k, e, n, s, ti, m]) => { node(k).classList.add('is-err'); notify(ti, m, !e); if (e) svg.querySelector('[data-e="' + e + '"]').classList.add('is-run'); }); num.textContent = '5'; status.textContent = steps[5][3]; return last(); }
-        steps.forEach(([k, e, n, s, ti, m], i) => timers.push(setTimeout(() => {
-          if (e) { const p = svg.querySelector('[data-e="' + e + '"]'); p.classList.remove('is-run'); void p.getBoundingClientRect(); p.classList.add('is-run'); }
-          timers.push(setTimeout(() => { node(k).classList.add('is-err'); notify(ti, m, !e); num.textContent = String(n); status.textContent = s; if (i === steps.length - 1) last(); }, e ? 650 : 0));
-        }, i * 1100)));
-      };
-      box.querySelector('.chain__replay').addEventListener('click', run);
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .35 }).observe(box);
-    })();
-
     // Chamada final: vídeos em fusão a cada 7 s; só tocam com a seção na tela
     (() => {
       const sec = document.querySelector('.cta-vid'), vids = [...sec.querySelectorAll('video')], bars = [...sec.querySelectorAll('.cvp__bars i')], count = sec.querySelector('.cvp__count');
@@ -843,5 +814,59 @@
 </script>
 
 <script>document.querySelectorAll('.ft [data-pendente]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
+</script>
 </body>
 </html>

@@ -524,6 +524,28 @@
 /* ícone sobre o quadrado amarelo cheio: sempre azul-marinho (inclusive os brancos das áreas escuras), para garantir contraste */
   .ico, .qs__ico, .se__ico { transition: color .3s ease; }
   .cell:hover .ico, .front:hover .ico, .qs__num:hover .qs__ico, .qs__govlist li:hover .qs__ico, .se__item:hover .se__ico, .ico:hover, .qs__ico:hover, .se__ico:hover { color: #003C4F !important; }
+/* ===== Entradas no scroll (motion.js): blocos sobem 16px com fade, em cascata curta; títulos de seção são digitados.
+     Usa a propriedade translate (não transform) para não conflitar com transforms próprios dos elementos. ===== */
+  html.mv-on .mv { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), translate .7s cubic-bezier(.22, 1, .36, 1) !important; transition-delay: var(--mvd, 0ms) !important; }
+  html.mv-on .mv:not(.mv-in) { opacity: 0 !important; translate: 0 16px; }
+  /* os títulos usam "span { display: block }" para quebrar linha: o trecho invisível e o cursor não podem herdar isso */
+  h2 .tw-rest { display: inline !important; visibility: hidden; margin: 0 !important; padding: 0 !important; }
+  .tw-caret { position: relative !important; display: inline-block !important; margin: 0 !important; padding: 0 !important; width: 0; height: .92em; vertical-align: -.1em; }
+  .tw-caret::after { content: ""; position: absolute; left: .04em; top: 0; bottom: 0; width: max(2px, .06em); background: #FBBA00; }
+  .tw-caret.blink::after { animation: tw-blink .5s steps(1) 3; }
+  @keyframes tw-blink { 50% { opacity: 0; } }
+/* ===== Bloco generalista: título à esquerda, quatro pontos com ícone à direita ===== */
+  .cell.gen { display: grid; grid-template-columns: calc(380 * var(--u)) 1fr; gap: calc(72 * var(--u)); align-items: start; padding: calc(52 * var(--u)) calc(56 * var(--u)) !important;
+    background: #F2F7F9 !important; border-color: transparent !important; color: #003C4F; }
+  .gen__t { margin: 0; font: 500 calc(var(--t3) * var(--u)) / calc(var(--t3-lh) * var(--u)) "Montserrat", sans-serif; }
+  .gen__s { margin: calc(14 * var(--u)) 0 0; font: 400 max(calc(16 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  .gen__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(36 * var(--u)) calc(44 * var(--u)); }
+  .gen__list li { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; column-gap: calc(20 * var(--u)); align-items: start; padding-top: calc(24 * var(--u)); border-top: 1px solid #C9DCE3; }
+  .gen__list .ico { grid-row: span 2; }
+  .gen__list h4 { margin: 0; font: 500 max(calc(19 * var(--u)), 16px) / 1.3 "Montserrat", sans-serif; }
+  .gen__list p { margin: calc(6 * var(--u)) 0 0; font: 400 max(calc(15 * var(--u)), 14px) / 1.5 "Montserrat", sans-serif; color: #4D6A75; }
+  @media (max-width: 1023px) { .cell.gen { grid-template-columns: 1fr; gap: 28px; padding: 32px 24px !important; } .gen__list { gap: 24px 28px; } .gen__list li { column-gap: 16px; padding-top: 20px; } }
+  @media (max-width: 639px) { .gen__list { grid-template-columns: 1fr; gap: 20px; } }
 </style>
 </head>
 <body>
@@ -597,28 +619,15 @@
           <p class="front__txt">Os termos e condições de cada operação comparados aos praticados no mercado nas mesmas transações.</p>
           <p class="src">Lei 14.596/2023 e IN RFB 2.161/2023.</p>
         </div>
-        <figure class="cell iqr c-12" data-reveal style="margin:0">
-          <div class="iqr__side">
-            <figcaption><h3 class="race__title">Dentro ou fora do intervalo?</h3><p class="race__sub">Margem sobre custos totais (MTC), após ajuste de risco-país</p></figcaption>
-            <p class="race__clock"><span class="race__num iqr__num">0,00%</span><span class="race__unit">margem da parte testada</span></p>
-            <p class="iqr__verdict" aria-live="polite">—</p>
-            <p class="race__status">Arraste o marcador para testar outras margens.</p>
-            <p class="src" style="margin-top:auto">Exemplo ilustrativo, com base em comparáveis da S&amp;P Capital IQ.</p>
-          </div>
-          <div class="iqr__plot">
-            <div class="iqr__chart">
-              <div class="iqr__axis" aria-hidden="true"></div>
-              <div class="iqr__whisker" aria-hidden="true"></div>
-              <div class="iqr__box" aria-hidden="true"><span class="iqr__med"></span></div>
-              <div class="iqr__marker" aria-hidden="true"><span></span></div>
-              <input class="iqr__range" type="range" min="0" max="45" step="0.01" value="25" aria-label="Margem da parte testada, em porcentagem">
-            </div>
-            <dl class="iqr__stats">
-              <div><dt>Mínimo</dt><dd>3,35%</dd></div><div><dt>Quartil inferior</dt><dd>9,86%</dd></div><div><dt>Mediana</dt><dd>16,85%</dd></div><div><dt>Quartil superior</dt><dd>33,93%</dd></div><div><dt>Máximo</dt><dd>42,31%</dd></div>
-            </dl>
-            <p class="iqr__note"><i data-lucide="calendar-check" class="i" aria-hidden="true"></i>O resultado é sempre apresentado antes do prazo da ECF, no último dia útil de julho.</p>
-          </div>
-        </figure>
+<div class="cell gen c-12" data-reveal>
+          <div><h3 class="gen__t">O que a regra nova exige</h3><p class="gen__s">Cada transação com empresas do grupo precisa ser sustentada por análise e documentação.</p></div>
+          <ul class="gen__list">
+            <li><span class="ico"><i data-lucide="search" class="i" aria-hidden="true"></i></span><h4>Análise funcional</h4><p>Funções, ativos e riscos de cada parte mapeados.</p></li>
+            <li><span class="ico"><i data-lucide="scale" class="i" aria-hidden="true"></i></span><h4>Comparação com o mercado</h4><p>Preços e margens testados contra empresas independentes.</p></li>
+            <li><span class="ico"><i data-lucide="file-text" class="i" aria-hidden="true"></i></span><h4>Documentação de suporte</h4><p>Local File, Master File e declaração país a país.</p></li>
+            <li><span class="ico"><i data-lucide="calendar-check" class="i" aria-hidden="true"></i></span><h4>Revisão todo ano</h4><p>Resultados conferidos antes do prazo da ECF.</p></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -765,35 +774,6 @@
     new IntersectionObserver(([e]) => { if (pause.getAttribute('aria-pressed') === 'true') return; e.isIntersecting ? video.play().catch(() => {}) : video.pause(); }).observe(hero);
     const fmt = new Intl.NumberFormat('pt-BR');
 
-    // Intervalo interquartil: o marcador da parte testada entra no gráfico e para fora do intervalo (exemplo);
-    // arrastar o marcador mostra se há ajuste.
-    (() => {
-      const box = document.querySelector('.iqr'), range = box.querySelector('.iqr__range'), mk = box.querySelector('.iqr__marker'), num = box.querySelector('.iqr__num'), verdict = box.querySelector('.iqr__verdict');
-      const S = { min: 3.35, q1: 9.86, med: 16.85, q3: 33.93, max: 42.31 }, MAX = 45, P = (v) => v / MAX * 100 + '%';
-      const f2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      box.querySelector('.iqr__axis').innerHTML = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45].map((v) => '<i style="left:' + P(v) + '"><span>' + v + '%</span></i>').join('');
-      const w = box.querySelector('.iqr__whisker'); w.style.left = P(S.min); w.style.width = 'calc(' + P(S.max) + ' - ' + P(S.min) + ')';
-      const b = box.querySelector('.iqr__box'); b.style.left = P(S.q1); b.style.width = 'calc(' + P(S.q3) + ' - ' + P(S.q1) + ')';
-      box.querySelector('.iqr__med').style.left = ((S.med - S.q1) / (S.q3 - S.q1) * 100) + '%';
-      const set = (v) => {
-        range.value = v; mk.style.left = P(v); num.textContent = f2.format(v) + '%';
-        const inside = v >= S.q1 && v <= S.q3;
-        box.classList.toggle('is-out', !inside);
-        verdict.textContent = inside ? 'Dentro do intervalo: sem ajuste.' : (v < S.q1 ? 'Abaixo do intervalo: ajuste de Preços de Transferência apurado.' : 'Acima do intervalo: ajuste de Preços de Transferência apurado.');
-      };
-      range.addEventListener('input', () => { cancelAnimationFrame(raf); set(+range.value); });
-      let raf = 0;
-      const play = () => {
-        if (reduce) return set(4.67);
-        // entra pela mediana e desliza até a margem de exemplo (4,67%), cruzando o quartil inferior
-        const a = 25, z = 4.67, t0 = performance.now(), D = 2200, e = (p) => 1 - Math.pow(1 - p, 3);
-        const step = (now) => { const p = Math.min(1, (now - t0) / D); set(a + (z - a) * e(p)); if (p < 1) raf = requestAnimationFrame(step); };
-        raf = requestAnimationFrame(step);
-      };
-      set(25);
-      new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(play, 400); } }, { threshold: .4 }).observe(box);
-    })();
-
     // Chamada final: vídeos em fusão a cada 7 s; só tocam com a seção na tela
     (() => {
       const sec = document.querySelector('.cta-vid'), vids = [...sec.querySelectorAll('video')], bars = [...sec.querySelectorAll('.cvp__bars i')], count = sec.querySelector('.cvp__count');
@@ -839,5 +819,59 @@
 </script>
 
 <script>document.querySelectorAll('.ft [data-pendente]').forEach((a) => a.addEventListener('click', (e) => { if (a.getAttribute('href') === '#') e.preventDefault(); }));</script>
+<script>
+/* Entradas no scroll: fade + subida curta nos blocos de cada seção (exceto o hero) e digitação nos títulos (h2). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement; root.classList.add('mv-on');
+  const SEL = 'h3,h4,p,li,figure,img,picture,.btn,form,dl,table,details,blockquote,aside,label,input,select,textarea';
+  const skip = (el) => el.closest('[data-reveal], .hero, .sr-only, [aria-hidden="true"]') || /^(absolute|fixed)$/.test(getComputedStyle(el).position) || !el.getClientRects().length;
+  const blocks = [];
+  document.querySelectorAll('section:not(.hero), footer').forEach((sec) => {
+    sec.querySelectorAll(SEL).forEach((el) => {
+      if (skip(el)) return;
+      const up = el.parentElement.closest(SEL + ',h2');
+      if (up && sec.contains(up) && !skip(up)) return; // só o bloco mais externo anima
+      el.classList.add('mv'); blocks.push(el);
+    });
+  });
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((e, i) => {
+        const el = e.target; io.unobserve(el);
+        el.style.setProperty('--mvd', Math.min(i, 6) * 70 + 'ms'); el.classList.add('mv-in');
+        setTimeout(() => { el.classList.remove('mv', 'mv-in'); el.style.removeProperty('--mvd'); }, 1300 + Math.min(i, 6) * 70);
+      });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocks.forEach((el) => io.observe(el));
+  // fim da página: o que estiver abaixo da margem de disparo aparece também
+  addEventListener('scroll', function end() { if (innerHeight + scrollY < document.documentElement.scrollHeight - 48) return; removeEventListener('scroll', end); blocks.forEach((el) => { if (el.classList.contains('mv') && !el.classList.contains('mv-in')) { io.unobserve(el); el.classList.add('mv-in'); } }); }, { passive: true });
+
+  // digitação dos títulos: o texto continua inteiro (sem separar letras, para não mudar o espaçamento nem a quebra de linha);
+  // em cada trecho de texto, a parte ainda não digitada fica num único span invisível que vai encolhendo
+  const heads = [...document.querySelectorAll('section:not(.hero) h2')].filter((h) => h.textContent.trim() && !h.closest('.sr-only'));
+  heads.forEach((h) => {
+    const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+    h._segs = nodes.filter((n) => n.textContent.trim()).map((n) => { const full = n.textContent, rest = document.createElement('span'); rest.className = 'tw-rest'; rest.textContent = full; n.textContent = ''; n.after(rest); return { n, rest, full }; });
+    h._len = h._segs.reduce((s, g) => s + g.full.length, 0);
+  });
+  const type = (h) => {
+    if (!h._len) return;
+    const step = Math.max(14, Math.min(38, 1100 / h._len)), caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    const t0 = performance.now();
+    const tick = (now) => {
+      let k = Math.min(h._len, Math.max(1, Math.floor((now - t0) / step) + 1)), cur = null;
+      h._segs.forEach((g) => { const m = Math.max(0, Math.min(g.full.length, k)); k -= g.full.length;
+        g.n.textContent = g.full.slice(0, m); g.rest.textContent = g.full.slice(m); if (m > 0) cur = g; });
+      if (cur) cur.n.after(caret);
+      if (k < 0) requestAnimationFrame(tick);
+      else { h._segs.forEach((g) => g.rest.remove()); caret.classList.add('blink'); setTimeout(() => caret.remove(), 1600); }
+    };
+    requestAnimationFrame(tick);
+  };
+  const ioH = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ioH.unobserve(e.target); type(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  heads.forEach((h) => ioH.observe(h));
+})();
+</script>
 </body>
 </html>
